@@ -30,7 +30,8 @@ if __name__ == "__main__":
         for i, valor in enumerate(bloques):
             filas.append([nombre, i*paso, (i+1)*paso, valor])
         total = sum(bloques)
-        print(nombre, bloques, f"{total:.4f} Mm³")
+        print(nombre, " | ".join(f"{v:.4f}" for v in bloques), "Mm³")
+        print(f"Total = {total:.4f} Mm³")
         if nombre == "Simpson 1/3":
             base = Q[-1] * 12 * DIA / 10**6
             exceso = total - base

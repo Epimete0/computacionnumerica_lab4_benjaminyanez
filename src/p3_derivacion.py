@@ -12,8 +12,11 @@ if __name__ == "__main__":
     mayor = max(fila[2] for fila in lluvia)
     print(f"Máxima con h=3 h: {mayor:.4f} mm/h, {mayor*AREA/1000:.4f} m³/h")
     lluvia.append([78, 1, central(P, 78, 1)])
+    for t, h, intensidad in lluvia:
+        print(f"t = {t} h, h = {h} h, intensidad = {intensidad:.4f} mm/h")
     guardar("intensidad.csv", ["t_h", "h_h", "i_mm_h"], lluvia)
     rio = []
     for t in range(1, 8):
         rio.append([t, central(Q, t, 1)])
+        print(f"Día {t}, variación = {rio[-1][1]:.4f} (m³/s)/día")
     guardar("variacion.csv", ["t_dias", "dQ_m3_s_dia"], rio)

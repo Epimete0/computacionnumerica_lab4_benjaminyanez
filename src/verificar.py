@@ -34,3 +34,10 @@ for dato in [estimado, real]:
     assert isclose((dato-P[24]) + (P[72]-dato), 60.2)
 print("Comprobaciones correctas")
 print(f"Referencia de 12 medias diarias: {sum(Q[i] for i in range(12))*DIA/10**6:.4f} Mm³")
+
+# La suma de medias y el trapecio solo difieren en los extremos.
+medias = sum(Q[i] for i in range(12)) * DIA / 10**6
+trapecio = sum(integrar(Q, 0.5, [1, 1]))
+ajuste = (Q[12] - Q[0]) * DIA / (2 * 10**6)
+assert isclose(trapecio - medias, ajuste)
+print(f"Diferencia entre trapecio y medias = {ajuste:.4f} Mm³")

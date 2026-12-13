@@ -27,12 +27,13 @@ real = 82.4
 if __name__ == "__main__":
     x = nodos + [57]
     filas = []
+    print("t (h) | P (mm) | D1 (mm/h) | D2 (mm/h²) | D3 (mm/h³) | D4 (mm/h⁴) | D5 (mm/h⁵)")
     for t, fila in zip(x, diferencias(x)):
-        print(t, fila)
+        print(t, " | ".join(f"{v:.4f}" for v in fila), sep=" | ")
         filas.append([t] + [f"{v:.4f}" for v in fila] + [""]*(6-len(fila)))
     guardar("diferencias.csv", ["t_h", "P_mm"] + [f"D{i}_mm_h{i}" for i in range(1,6)], filas)
     error = real - estimado
     print(f"P(48) = {estimado:.4f} mm")
-    print(f"Corrección = {newton(x, 48)-estimado:.4f} mm")
+    print(f"Corrección = {newton(x, 48)-estimado:+.4f} mm")
     print(f"Error real = {error:.4f} mm, absoluto = {abs(error):.4f} mm")
     print(f"Relativo = {100*abs(error)/real:.4f} %")

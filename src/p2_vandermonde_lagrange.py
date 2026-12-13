@@ -52,12 +52,16 @@ if __name__ == "__main__":
     x = [0, 1, 2, 3]
     cubica = vandermonde(x)
     cuadratica = vandermonde(x[1:])
-    print(cubica, cuadratica)
-    print("En 2.5 días (m³/s)", evaluar(cubica, 2.5), lagrange(x, 2.5))
+    for coef in [cubica, cuadratica]:
+        print(f"Grado {len(coef)-1}, t en días y caudal en m³/s")
+        for i, valor in enumerate(reversed(coef)):
+            print(f"a{i} = {valor:.4f} (m³/s)/día^{i}")
+    print(f"Vandermonde en 2.5000 días = {evaluar(cubica, 2.5):.4f} m³/s")
+    print(f"Lagrange en 2.5000 días = {lagrange(x, 2.5):.4f} m³/s")
     a, b, c, d = cubica
     raiz = sqrt(4*b*b - 12*a*c)
     for t in [(-2*b+raiz)/(6*a), (-2*b-raiz)/(6*a)]:
-        print("Raíz y segunda derivada", t, 6*a*t+2*b)
+        print(f"Raíz = {t:.4f} días, segunda derivada = {6*a*t+2*b:.4f} (m³/s)/día²")
         if 0 <= t <= 3 and 6*a*t+2*b < 0:
             t3 = t
     t2 = -cuadratica[1]/(2*cuadratica[0])
@@ -65,5 +69,5 @@ if __name__ == "__main__":
     for grado, coef, t in [(3, cubica, t3), (2, cuadratica, t2)]:
         fecha = datetime(2023, 6, 22) + timedelta(seconds=round(t*86400))
         filas.append([grado, t, fecha, evaluar(coef,t)])
-        print(fecha, t, evaluar(coef,t))
+        print(f"Grado {grado}, {fecha} GMT, t = {t:.4f} días, máximo = {evaluar(coef,t):.4f} m³/s")
     guardar("maximos.csv", ["grado","t_dias","fecha_GMT","Q_m3_s"], filas)

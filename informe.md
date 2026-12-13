@@ -271,7 +271,7 @@ $$
 100\frac{V_e}{1544}=154.6704\%.
 $$
 
-El exceso acumulado en doce días equivale a unas 1.55 veces la capacidad de Colbún. Esta comparación es de volúmenes y no indica cuánto había almacenado en el embalse.
+El exceso acumulado en doce días equivale a aproximadamente 1.5467 veces la capacidad de Colbún. Esta comparación es de volúmenes y no indica cuánto había almacenado en el embalse.
 
 ## 5. Lluvia sobre Talca
 
@@ -315,9 +315,25 @@ Entre los cuatro métodos elegiría trapecio (2652.2549 Mm³), el más cercano a
 Para funciones suaves el error global es de orden dos en trapecio, cuatro en ambos Simpson y seis en Boole.  
 Los promedios ocultan la variación dentro de cada día, así que el mayor orden no garantiza una mejor estimación.
 
-## Prompts utilizados
+## Comprobación personal y uso de IA
 
-Se usó Codex (GPT-6) para el análisis, la implementación, la redacción y las comprobaciones automáticas. Las verificaciones indicadas son reproducibles y no acreditan una revisión personal del estudiante.
+Usé Codex (GPT-6) para dividir la guía en preguntas más concretas. Primero había que distinguir qué medía cada tabla. La lluvia ya estaba acumulada en milímetros y el caudal era una tasa en m³/s. Esa diferencia explica por qué se resta la lluvia de dos horas para calcular cuánto cayó entre ellas, mientras que para obtener el volumen del río hay que integrar el caudal en segundos.
+
+La guía fijaba los métodos. Con ayuda de la IA organicé los datos en CSV y el desarrollo en un archivo de Python por pregunta. En P1 se usaron diferencias divididas porque faltaba la lectura intermedia y los nodos tenían distinta separación. En P2 se compararon dos formas de construir el mismo polinomio y luego se cambió el grado para ver cuánto variaba la hora del máximo. En P3 se compararon dos pasos de tiempo y en P4 se mantuvieron los mismos doce intervalos para las cuatro reglas.
+
+Revisé los cálculos del laboratorio. El siguiente cuadro resume las relaciones que permiten comprobar los resultados por otra vía.
+
+| Pregunta | Comprobación | Resultado |
+|---|---|---|
+| P1 | Restar la estimación al dato recuperado, 82.4000 − 82.9100 | −0.5100 mm. El polinomio sobreestima la lluvia. |
+| P2 | Evaluar por separado Vandermonde y Lagrange a los 2.5000 días | Ambos dan 5758.8619 m³/s. La coincidencia comprueba el ajuste, pero no permite conocer la hora real de la crecida. |
+| P3 | Separar las seis horas en dos tramos de tres horas | (25.5000 + 1.5000) / 6 = 4.5000 mm/h. |
+| P4 | Comparar el trapecio con la suma de las doce medias diarias | La diferencia es 0.0864 × (1488.3600 − 1072.9900) / 2 = 17.9440 Mm³. Solo cambian los pesos de los extremos. |
+| P5 | Sumar la lluvia de los dos días antes y después de corregir el dato | 28.3100 + 31.8900 = 27.8000 + 32.4000 = 60.2000 mm. P(48) se suma un día y se resta al siguiente. |
+
+Las pruebas automáticas de [verificar.py](src/verificar.py) se ejecutaron con Codex. La IA también ayudó a programar los métodos, redactar el informe, revisar la rúbrica, corregir el formato de consola y subir los archivos a GitHub para agilizar la entrega por el tiempo disponible.
+
+## Prompts utilizados
 
 | N.º | Pregunta e inciso | Herramienta y modelo | Prompt textual | Qué se usó | Cómo se verificó |
 |---|---|---|---|---|---|
@@ -325,5 +341,8 @@ Se usó Codex (GPT-6) para el análisis, la implementación, la redacción y las
 |2|Entrega|Codex GPT-6|[https://github.com/Epimete0/evaluacion2-busqueda-raices](https://github.com/Epimete0/evaluacion2-busqueda-raices)<br>[https://github.com/Epimete0/problema2-dolar-sii](https://github.com/Epimete0/problema2-dolar-sii)<br><br>Asi he staod trbajando los ut,imos trbakjso de eeso y me ha ido del un 6.5 y 6.5 neceito quie me digas el nombre del repositorio que tiene que tner tengo menos de 15 minutos|Nombre del repositorio.|Contraste con la regla de la página 1 y el nombre configurado en Git.|
 |3|1.1–1.4, 2.1–2.4, 3.1–3.4, 4.1–4.5 y 5.1–5.4|Codex GPT-6|[https://github.com/Epimete0/computacionnumerica_lab4_benjaminyanez](https://github.com/Epimete0/computacionnumerica_lab4_benjaminyanez)]]<br><br>Este e el repo. adelante|Transcripción, código, cálculos, tablas e informe.|Ejecución de los cinco scripts, interpolación en los nodos, pruebas de diferencias e integración y balance de lluvia.|
 |4|README y desarrollo de las cinco preguntas|Codex GPT-6|Seccion 2.<br>La diea es que npo parezxca ia por eso te envie los repos anterio5r4es la idea es que sea lo menos optmizado poosbible pero que cumpla con todos los reuisitos solcitados por el siteam|Sección, estilo de redacción y métodos con ciclos simples.|Comparación con los README anteriores y ejecución sin librerías externas.|
+|5|Revisión general|Codex GPT-6|Ahora compartalodo con la rubcira ve si cumlpimos toods los requisitos|Revisión de los once criterios y detección de decimales sin formato.|Comparación del informe con la guía y ejecución de los programas del README.|
+|6|P1 a P5 y entrega|Codex GPT-6|Ver si puedes, o sea, el tema de los cumplimientos. Termina con la verificación personal. Eso necesito que lo hagas. Y bueno, el tema de formatealo, ¿cierto? El tema de los cuadros decimales. Y bueno, el otro console de la guía. Sí, claro, o sea, hazse mi comprobación, ¿cierto?, que utilizábamos modelos de guía para poder, primero que nada, analizar lo que viene siendo el problema para poder bajarlo a algo más lógico, para poder empezar a trabajarlo, para desarrollar, para ver la estructura, para ver cómo funcionaba, qué modelo, por qué. Explica eso. El historial de COVID ya no podemos hacer nada por el tema del tiempo, ¿cierto? Así que ahora también que estuvo finalizado para poder subirlo a GitHub de manera más rápida debido al tiempo. Eso. Lo quiero todo completo.|Explicación de los métodos y del uso de IA, comprobaciones y formato.|Comparación de las salidas de consola con las tablas generadas.|
+|7|Revisión final|Codex GPT-6|Si ya estan vericfiacosd los alculos y asi poorfavor lo tengo que entegar hrao|Confirmación de revisión del estudiante.|Se distinguen la confirmación personal y las pruebas automáticas.|
 
 Una limitación del análisis inicial fue que comparar el orden teórico de las fórmulas no resolvía por sí solo la elección de 5.4. La comparación con las medias diarias permite comprobar cuánto cambia el resultado al tratarlas como valores puntuales.
